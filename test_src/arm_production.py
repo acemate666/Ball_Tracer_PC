@@ -351,12 +351,23 @@ def endpoint_for_arm(arm_json: dict, car: str, run: str) -> dict:
     t = np.array([s["t"] for s in states], dtype=float)
     q = np.array([s["position"] for s in states], dtype=float)
     e = np.array([s["effort"] for s in states], dtype=float)
-    rows = m.bag.rows_of(t, q[:, slots], e[:, slots])
+    v = np.array([s["velocity"] if _six(s.get("velocity")) else [np.nan] * 6 for s in states], dtype=float)
+    try:
+        rows = m.bag.rows_of(t, q[:, slots], e[:, slots], v[:, slots])
+        with_v = True
+    except TypeError:
+        rows = m.bag.rows_of(t, q[:, slots], e[:, slots])
+        with_v = False
     try:
         per = m.bag.joint_samples(rows, car, frame)
     except ValueError as exc:
         raise Unavailable(f"/joint_states 发送调度当前读包工具认不出（arm_endpoint_bag.joint_samples：{exc}）") from exc
-    out = ep.eval_series([p["t"] for p in per], [p["q"] for p in per], [p["e"] for p in per], t)
+    args = ([p["t"] for p in per], [p["q"] for p in per], [p["e"] for p in per], t)
+    kw = {"vs": [p.get("v") for p in per]} if with_v else {}
+    flip_mask = _face_flip_mask(arm_json, t)
+    out = np.asarray(ep.eval_series(*args, flip=False, **kw))
+    if flip_mask.any():
+        out = np.where(flip_mask[:, None], np.asarray(ep.eval_series(*args, flip=True, **kw)), out)
     f = m.endpoint.field
     sweet, marker, vel = f(out, "sweet"), f(out, "marker"), f(out, "sweet_vel")
     sweet_h, marker_h = f(out, "sweet_height"), f(out, "marker_height")
@@ -375,6 +386,9 @@ def endpoint_for_arm(arm_json: dict, car: str, run: str) -> dict:
     if commands:
         qc = np.array([c["position"] for c in commands], dtype=float) + shift
         sweet_c = f(ep.pose(qc), "sweet", m.endpoint.POSE)
+        cmask = _face_flip_mask(arm_json, np.array([c.get("t", np.nan) for c in commands], dtype=float))
+        if cmask.any():
+            sweet_c = np.where(cmask[:, None], f(ep.pose(qc, flip=True), "sweet", m.endpoint.POSE), sweet_c)
         vc = np.abs(np.array([c["velocity"][0] if _six(c.get("velocity")) else np.nan for c in commands]))
         j1_cmd = vc * _j1_lever(ep, qc)
         for i, c in enumerate(commands):
@@ -395,7 +409,32 @@ def endpoint_for_arm(arm_json: dict, car: str, run: str) -> dict:
         "tilt_deg": [round(math.degrees(a), 4) for a in ep.tilt_angles],
         "z_offset_m": ep.z_offset,
         "rows": len(states),
+        "face_flip_rows": int(flip_mask.sum()),
+        "with_motor_velocity": bool(with_v),
         "commands_rows": len(commands),
         "velocity_half_window_ms": 5.0,
         "s_init": "J1 游隙 / J2–J4 间隙在录包开头之前的状态按 0（第一拍大力矩之前的段可能差半个间隙）",
     }
+
+
+def _face_flip_mask(arm_json: dict, t) -> np.ndarray:
+    """每个时刻拍柄是不是翻着（正手翻面）：/tennis/status 的 face_flip ramp 行，过型线中点就算翻到 to 那一面（to≈−π = 翻着）。"""
+    import re as _re
+    ramps = []
+    for ev in arm_json.get("events") or []:
+        txt = (ev or {}).get("text") or ""
+        if txt.startswith("face_flip ramp"):
+            kv = dict(_re.findall(r"(\w+)=([-+0-9.eE]+)", txt))
+            try:
+                ramps.append((float(kv["t0"]) + 0.5 * float(kv["dur"]), float(kv["from"]), float(kv["to"])))
+            except (KeyError, ValueError):
+                continue
+    t = np.asarray(t, dtype=float)
+    if not ramps:
+        return np.zeros(len(t), dtype=bool)
+    ramps.sort()
+    mids = np.array([r[0] for r in ramps])
+    tos = np.array([r[2] for r in ramps])
+    idx = np.searchsorted(mids, t, side="right") - 1
+    o = np.where(idx >= 0, tos[np.clip(idx, 0, None)], ramps[0][1])
+    return o < -0.5 * np.pi
