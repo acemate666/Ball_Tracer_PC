@@ -35,8 +35,8 @@
 另一个入口，**不和 tracker 同时跑**（相机独占）：车不动、臂挥拍（挥拍时不起 bot_center），4 台相机只开
 「黑标包络 + 两块 tag」的 ROI、100 fps，在线出拍上黑标 + 车位，rosbag 照 tracker 录全部话题（`src/rosbag_recorder.py
 --no-racket-imu`，不连球拍 IMU）。话题由 ROS 桥
-（`swing_hs/ros_bridge.py`，经 `ros2/run_ros2.bat`）发，都进 bag；本机 DDS 配置在 `cyclonedds_18.xml` 上补了本机网卡
-地址 peer（原配置同机两个参与者互相发现不了，tracker 的 bag 里因此没有 `/pc_car_loc`）。
+（`swing_hs/ros_bridge.py`，经 `ros2/run_ros2.bat`）发，都进 bag。共用的 `cyclonedds_18.xml` 同时配置本机网卡地址和车端 peer，
+使 tracker、ROS 桥和 rosbag 等本机进程能够互相发现；挥拍场次另存 `cyclonedds_swing_hs.xml`。
 
 | Topic | 载荷（JSON） | QoS | 说明 |
 | --- | --- | --- | --- |

@@ -27,8 +27,8 @@ class SiteConfigTest(unittest.TestCase):
 
     def test_ros2_addresses(self) -> None:
         # 18F PC 当前绑定 192.168.31.164（Wi-Fi）。
-        # 现役车型只有 v05。
-        car_ips = {"192.168.31.171"}
+        # 本机 tracker/rosbag 互相发现，并发现 v05。
+        peer_ips = {"192.168.31.164", "192.168.31.171"}
         for filename in ("cyclonedds_18.xml",):
             root = ET.parse(ROS2_DIR / filename).getroot()
             self.assertEqual(
@@ -39,7 +39,7 @@ class SiteConfigTest(unittest.TestCase):
                 peer.attrib["Address"]
                 for peer in root.findall("./Domain/Discovery/Peers/Peer")
             }
-            self.assertEqual(peers, car_ips)
+            self.assertEqual(peers, peer_ips)
 
 
 if __name__ == "__main__":

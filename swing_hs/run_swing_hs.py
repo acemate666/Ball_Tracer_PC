@@ -278,9 +278,8 @@ def car_row(loc, slot: Optional[int]) -> dict:
 def make_local_dds_config(base_xml: Path, out_path: Path) -> str:
     """在 tracker 的 CycloneDDS 配置上补本机 peer（= 配置里绑定的本机网卡地址），写到场次目录，返回 file:// URI。
 
-    ros2/cyclonedds_18.xml 关了多播、Peers 只写了车，同一台 PC 上的两个参与者互相发现不了——tracker 的 bag
-    里一直没有它自己发的 /pc_car_loc（tennis-man memory/rk-wifi-link-drop-0908.md）。本工具的话题由 ROS 桥发、
-    rosbag 另一个进程录，必须能互相发现；tracker 那份配置不动。
+    多播关闭时，本机两个 ROS 进程需要本机网卡地址 peer 才能互相发现。共用的 cyclonedds_18.xml 已配置它，
+    这里确保场次配置也包含该 peer，供 ROS 桥与独立 rosbag 进程使用。
     不用 127.0.0.1：Windows 上 Cyclone 的套接字绑在网卡地址上，往 127.0.0.1 发每包都报 retcode -3（1010 本机实测）。
     """
     text = Path(base_xml).read_text(encoding="utf-8")
