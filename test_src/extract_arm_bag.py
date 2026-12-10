@@ -6,7 +6,7 @@
 用当时的臂生产代码（tennis-man/arm_controller 的端点模型 / node::receive_hit_pos / 零位帧登记表）现算——臂代码一变，报告重出就跟着变
 （2026-10-13 用户「report 也只用一份代码」）。ROS2 解释器的 PATH 里也没有 g++，臂的 C 接口库在这里本来就调不了。
 
-⚠ 车型（--car v04|v05）决定 /joint_states 关节名进哪个控制器槽，**没有默认值**。不给 --car 时从同目录的 tracker JSON
+⚠ 车型（--car v05）决定 /joint_states 关节名进哪个控制器槽，**没有默认值**。不给 --car 时从同目录的 tracker JSON
 （config.car_config_path，run_tracker 按启动的 --car 写入）推断，推不出来直接失败。选中的车型写进输出的 "car"/"car_source"，
 报告端按它取生产车型、并用生产代码（ArmEndpoint.slot_names）复核槽位，不自己猜。
 
@@ -52,8 +52,8 @@ from pathlib import Path
 # 臂仓库（车型 yaml 在 cpp/arm_controller_cpp/config/cars/<car>.yaml）；报告端调生产代码也用同一个环境变量（arm_production.py）
 ARM_CONTROLLER_ROOT = Path(os.environ.get("TENNIS_MAN_ARM_CONTROLLER", "D:/tennis-man/arm_controller"))
 CAR_YAML_DIR = ARM_CONTROLLER_ROOT / "cpp" / "arm_controller_cpp" / "config" / "cars"
-# 有臂车型 yaml 的现役车型（v0.3 已随车从臂删除：它的场次抽不了槽位，报告端标旧版本）
-CARS = ("v04", "v05")
+# 有臂车型 yaml 的现役车型。
+CARS = ("v05",)
 # 电机 → 控制器槽，臂 C++ car_config（kSixMotorSlots / kFiveMotorSlots）的规则：6 个电机 = 槽 0..5；5 个 = 槽 0,1,2,3,5。
 # 抽取在 ROS2 解释器里跑、调不了臂的 C 接口库，只好按这条规则排槽；报告生成时用生产 ArmEndpoint.slot_names 复核，对不上不算端点。
 _MOTOR_SLOTS = {6: (0, 1, 2, 3, 4, 5), 5: (0, 1, 2, 3, 5)}
@@ -79,7 +79,7 @@ def slot_joint_names(car: str) -> tuple:
     return tuple(out)
 
 
-# tracker JSON 的 config.car_config_path 文件名 → 车型（src/run_tracker.py CAR_LAYOUT_CONFIGS 的逆）。
+# tracker JSON 的 config.car_config_path 文件名 → 车型，包含历史场次的旧布局名称。
 CAR_BY_LAYOUT_CONFIG = {
     "arm_poe_racket_center.json": "v03",
     "vehicle_v04.json": "v04",

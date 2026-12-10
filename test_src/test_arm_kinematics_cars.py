@@ -74,12 +74,12 @@ def test_layout_configs_cover_every_tracker_car():
     assert set(eab.CARS) <= set(layouts)
 
 
-@pytest.mark.parametrize("car", ["v04", "v05"])
+@pytest.mark.parametrize("car", eab.CARS)
 def test_extractor_slots_are_the_production_slots(car):
     """抽取在 ROS2 解释器里按臂槽位规则排槽（调不了臂 C 库）；必须与臂生产代码 ArmEndpoint.slot_names 逐槽一致。"""
     _production()
     assert eab.slot_joint_names(car) == ap.slot_names(car)
-    assert ap.slot_names(car) == {"v04": SIX_SLOTS, "v05": V05_SLOTS}[car]
+    assert ap.slot_names(car) == V05_SLOTS
 
 
 def test_ordered_puts_v05_roll_in_slot5():

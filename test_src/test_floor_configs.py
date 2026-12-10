@@ -26,14 +26,14 @@ class SiteConfigTest(unittest.TestCase):
         self.assertEqual(camera_serials, set(calib["cameras"]))
 
     def test_ros2_addresses(self) -> None:
-        # 18F PC 当前绑定 192.168.50.153（Wi-Fi）。
-        # Peers 是各车唯一的 IP（v03=.143 / v04=.208 / v05=.110）。
-        car_ips = {"192.168.50.143", "192.168.50.208", "192.168.50.110"}
+        # 18F PC 当前绑定 192.168.31.164（Wi-Fi）。
+        # 现役车型只有 v05。
+        car_ips = {"192.168.31.171"}
         for filename in ("cyclonedds_18.xml",):
             root = ET.parse(ROS2_DIR / filename).getroot()
             self.assertEqual(
                 root.find("./Domain/General/Interfaces/NetworkInterface").attrib["address"],
-                "192.168.50.153",
+                "192.168.31.164",
             )
             peers = {
                 peer.attrib["Address"]

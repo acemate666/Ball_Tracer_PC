@@ -47,7 +47,7 @@ def swing_samples(arm: dict, window: tuple[float, float], decimate: int) -> dict
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("runs", nargs="+", help="tracker_output 下的场次名（要有 <run>_arm.json）")
-    ap.add_argument("--car", required=True, choices=["v04", "v05"])
+    ap.add_argument("--car", required=True, choices=["v05"])
     ap.add_argument("--output-root", default=str(REPO / "tracker_output"))
     ap.add_argument("--decimate", type=int, default=5, help="200 Hz 关节流隔几条取一条（默认 5 = 40 Hz）")
     ap.add_argument("--out", default=None, help="默认 swing_hs/envelope_<car>.json")

@@ -10,7 +10,7 @@ $python = Join-Path $repoRoot '.venv_ros2\Scripts\python.exe'
 $script = Join-Path $PSScriptRoot 'arm_swing_link_comp.py'
 if (-not (Test-Path -LiteralPath $python)) { throw "Python environment not found: $python" }
 
-$expectedPcIp = '192.168.50.230'
+$expectedPcIp = '192.168.31.164'
 $localIps = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | Select-Object -ExpandProperty IPAddress)
 if ($localIps -notcontains $expectedPcIp) {
     throw "18F PC address $expectedPcIp is not up. Local IPv4: $($localIps -join ', ')"

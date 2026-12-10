@@ -9,7 +9,7 @@
   Jetson（RK 轴 = perf_counter，与项目其它业务时间统一）：
       python3 lan_clock_sync.py responder [--port 47123]
   ASUS（PC 轴 = perf_counter，tracker 与专场录像的时间轴）：
-      python lan_clock_sync.py initiator --peer 192.168.50.110 [--rate 20] [--out <csv>]
+      python lan_clock_sync.py initiator --peer 192.168.31.171 [--rate 20] [--out <csv>]
 
 每次交换记四个时刻（同 NTP）：t1 = PC 发出，t2 = Jetson 收到，t3 = Jetson 回发，t4 = PC 收到。
   rtt          = (t4 − t1) − (t3 − t2)
@@ -290,7 +290,7 @@ def main() -> int:
     r = sub.add_parser("responder", help="Jetson 端：UDP 应答")
     r.add_argument("--port", type=int, default=DEFAULT_PORT)
     i = sub.add_parser("initiator", help="ASUS 端：按固定频率发对时包、逐条记 CSV")
-    i.add_argument("--peer", required=True, help="Jetson IP（18F：192.168.50.110）")
+    i.add_argument("--peer", required=True, help="Jetson IP（v05：192.168.31.171）")
     i.add_argument("--port", type=int, default=DEFAULT_PORT)
     i.add_argument("--rate", type=float, default=20.0, help="每秒发几次")
     i.add_argument("--duration", type=float, default=4 * 3600.0, help="最长跑多久（秒）")

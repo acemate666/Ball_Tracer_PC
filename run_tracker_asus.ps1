@@ -277,7 +277,7 @@ if ($PullOnly) {
 }
 
 if (-not ($trackerArgs | Where-Object { $_ -is [string] -and $_ -match '^-Car:?$' })) {
-    throw 'Missing -Car v04|v05. There is deliberately no default car: a wrong AprilTag layout silently shifts car localization.'
+    throw 'Missing -Car v05. The car must match the AprilTag layout.'
 }
 $argText = ConvertTo-PsArgText $trackerArgs
 

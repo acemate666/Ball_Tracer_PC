@@ -4,9 +4,8 @@
 
 车上刚性安装若干块布局已知的竖直 AprilTag（当前两块：id0 右后、id1 左前），
 布局（车体系中心 + 完整安装旋转）由 test_src/measure_car_tag_layout.py 实测，
-写入车体配置的 vehicle_reference.apriltags。默认读 v0.4 车的
-src/config/vehicle_v04.json；v0.3 车的布局仍在 src/config/arm_poe_racket_center.json
-里，用 run_tracker.py --car-config 指过去即可回退。
+写入车体配置的 vehicle_reference.apriltags。默认读 v05 车的
+src/config/vehicle_v05.json。
 
 流程：
   1. 接收多台相机的同步 BGR 图像
@@ -57,7 +56,7 @@ from .cv_linalg import (
 
 _SRC_DIR = Path(__file__).resolve().parent
 _DEFAULT_CALIB_CONFIG = _SRC_DIR / "config" / "four_camera_calib_18.json"
-_DEFAULT_VEHICLE_CONFIG = _SRC_DIR / "config" / "vehicle_v04.json"
+_DEFAULT_VEHICLE_CONFIG = _SRC_DIR / "config" / "vehicle_v05.json"
 _WORLD_SCALE_M_PER_MM = 1.0 / 1000.0
 _HUBER_DELTA_PX = 3.0
 _VIEW_OUTLIER_MIN_PX = 4.0

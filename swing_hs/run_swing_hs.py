@@ -444,7 +444,7 @@ def _fmt_plan(plans: dict[str, geometry.CameraPlan]) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     # 车型、侧别都不给默认值：车型选错 tag 布局 / FK 全错且不报错；侧别选错 ROI 罩不住拍子
-    ap.add_argument("--car", required=True, choices=["v04", "v05"])
+    ap.add_argument("--car", required=True, choices=["v05"])
     ap.add_argument("--side", required=True, choices=["fore", "back", "both"], help="正手 / 反手 / 两侧（ROI 取并集）")
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     ap.add_argument("--duration", type=float, default=1800.0, help="最长录多久（s），到点自动收尾")

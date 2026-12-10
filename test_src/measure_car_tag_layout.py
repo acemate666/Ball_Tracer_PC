@@ -4,7 +4,7 @@
 用途：
   换场地无关（tag 布局绑定在车上）；每次重新粘贴/移动车上的 tag 后运行一次，
   把输出的 vehicle_reference.apriltags 配置块粘回
-  src/config/arm_poe_racket_center.json。
+  src/config/vehicle_v05.json。
 
 原理：
   1. 采集多帧同步图像，检测所有已配置 tag 的四角（逐帧平均降噪）

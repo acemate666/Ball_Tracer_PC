@@ -22,11 +22,9 @@ param(
     # 「还差 −x dB」顶到下限 = 太亮，减曝光。
     [double]$ExposureUs = 800,
     [string]$CalibrationConfig = '',
-    # 车型必选，没有默认值：各车的车载 AprilTag 布局不同，选错了车定位会静默
-    # 偏几十 cm、yaw 还可能翻 180°（拟合照样收敛，只有 car_loc 重投影会从 ~2px 涨到
-    # 40px+，要等出报告才看得见）。不传就在这里弹提示让你选，别猜。
-    [Parameter(Mandatory = $true, HelpMessage = "Pick the car: v03, v04, or v05")]
-    [ValidateSet('v03', 'v04', 'v05')]
+    # 显式指定现役车型，避免使用错误的车载 AprilTag 布局。
+    [Parameter(Mandatory = $true, HelpMessage = "Pick the car: v05")]
+    [ValidateSet('v05')]
     [string]$Car,
     # 只在要跑非标布局文件时用；给了就覆盖 -Car 选出来的那份
     [string]$CarConfig = '',
@@ -66,10 +64,10 @@ $mvsMvImport = 'C:\Program Files (x86)\MVS\Development\Samples\Python\MvImport'
 
 # 18F 是唯一在用的场地（2026-09-06 用户定案，16F 已停用、相机不会再变）：相机
 # DB026xxx + action 广播触发、标定 four_camera_calib_18.json、DDS cyclonedds_18.xml、
-# PC 走 Wi-Fi 的 192.168.50.153。没有第二套了，直接写死；别再引入 -Floor 这种
+# PC 走 Wi-Fi 的 192.168.31.164。没有第二套了，直接写死；别再引入 -Floor 这种
 # 「一个开关选一整套」的分支，它上一次的作用就是让人猜错默认值。
-# 车的 RK IP 不写在这里：一台车一个 IP（车上静态配置），跟着 -Car 走，见 $carRkIps。
-$trackerPcIp      = '192.168.50.153'
+# 车的 RK IP 跟着 -Car 走，见 $carRkIps。
+$trackerPcIp      = '192.168.31.164'
 $cycloneXmlName   = 'cyclonedds_18.xml'
 $cameraConfigName = 'camera_18.json'
 $calibConfigName  = 'four_camera_calib_18.json'
@@ -85,12 +83,10 @@ function Get-LocalIPv4Addresses {
     }
 }
 
-# 一台车只有一个 RK IP（车上静态配置，换路由器/换楼层都不变，2026-08-18 定）。
+# 一台车只有一个 RK IP，按当前网络配置。
 # 以前配置里的 ArmRkIp/ChassisRkIp 两个字段其实就是两台车各自的 IP，概念已废。
 $carRkIps = @{
-    'v03' = '192.168.50.143'
-    'v04' = '192.168.50.208'
-    'v05' = '192.168.50.110'
+    'v05' = '192.168.31.171'
 }
 
 $localIps = Get-LocalIPv4Addresses

@@ -1434,11 +1434,8 @@ def main() -> None:
 
     serials = data["config"]["serials"]
     calib_config_path = data["config"]["calib_config_path"]
-    # 车体 AprilTag 布局跟着录制那场走：run_tracker 从 2026-08-15 起把 --car-config
-    # 记进 session json。更早的 session 没这个字段，那批全是 v0.3 车。
-    car_config_path = data["config"].get("car_config_path") or str(
-        _PROJECT_ROOT / "src" / "config" / "arm_poe_racket_center.json"
-    )
+    # 车体 AprilTag 布局跟着录制那场走。
+    car_config_path = data["config"]["car_config_path"]
     n_cams = len(serials)
     frames_data = data["frames"]
     racket_enabled = not args.no_racket

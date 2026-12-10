@@ -14,8 +14,8 @@ rosbag 录全部话题，不连球拍 IMU。录像：整幅 ROI 原分辨率原�
 导 mp4：python test_src\hs_recording.py tracker_output\<场次>\cam_<序列号>\hs_<序列号> --mp4 out.mp4 --play-fps 5
 #>
 param(
-    [Parameter(Mandatory = $true, HelpMessage = "Pick the car: v04 or v05")]
-    [ValidateSet('v04', 'v05')]
+    [Parameter(Mandatory = $true, HelpMessage = "Pick the car: v05")]
+    [ValidateSet('v05')]
     [string]$Car,
     [Parameter(Mandatory = $true, HelpMessage = "Pick the side: fore, back, or both")]
     [ValidateSet('fore', 'back', 'both')]

@@ -15,10 +15,8 @@ if not defined BALL_TRACER_ROS_DOMAIN_ID (
     set "ROS_DOMAIN_ID=%BALL_TRACER_ROS_DOMAIN_ID%"
 )
 set "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp"
-if not defined CYCLONEDDS_URI (
-    set "CYCLONEDDS_XML=%~dp0cyclonedds.xml"
-    set "CYCLONEDDS_URI=file://%CYCLONEDDS_XML:\=/%"
-)
+set "CYCLONEDDS_XML=%~dp0cyclonedds_18.xml"
+if not defined CYCLONEDDS_URI set "CYCLONEDDS_URI=file://%CYCLONEDDS_XML:\=/%"
 if defined ROS_LOG_DIR if not exist "%ROS_LOG_DIR%" mkdir "%ROS_LOG_DIR%"
 set FASTRTPS_DEFAULT_PROFILES_FILE=
 set FASTDDS_DEFAULT_PROFILES_FILE=

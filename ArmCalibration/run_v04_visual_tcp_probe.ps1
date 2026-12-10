@@ -13,7 +13,7 @@ if (-not (Test-Path -LiteralPath $python)) {
 }
 
 if ($Execute) {
-    $expectedPcIp = '192.168.50.230'
+    $expectedPcIp = '192.168.31.164'
     $localIps = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
         Select-Object -ExpandProperty IPAddress)
     if ($localIps -notcontains $expectedPcIp) {

@@ -3,12 +3,11 @@
 Launch with:
 
 ```powershell
-.\run_tracker_with_predict.ps1 -Car v04
+.\run_tracker_with_predict.ps1 -Car v05
 ```
 
-Both launchers accept `-Car v03`, `-Car v04`, and `-Car v05`. V05 selects
-`src/config/vehicle_v05.json` and the car address `192.168.50.110`.
-The PC arm FK report currently supports v03/v04 only; v05 uses a five-axis arm.
+Both launchers accept `-Car v05`, which selects
+`src/config/vehicle_v05.json` and the car address `192.168.31.171`.
 
 The launcher is a thin opt-in over `run_tracker.ps1`; camera, floor, ROS2 and
 environment selection stay identical. The original launcher remains unchanged

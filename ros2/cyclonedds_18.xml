@@ -3,7 +3,7 @@
   <Domain id="any">
     <General>
       <Interfaces>
-        <NetworkInterface address="192.168.50.153" multicast="false" />
+        <NetworkInterface address="192.168.31.164" multicast="false" />
       </Interfaces>
       <AllowMulticast>false</AllowMulticast>
     </General>
@@ -14,10 +14,8 @@
            RK 上新起的 ros2 bag 录不到 /pc_car_loc。3s 一轮（3 peer × 33 端口的小包）代价可忽略。 -->
       <SPDPInterval>3 s</SPDPInterval>
       <Peers>
-        <!-- 一台车一个 IP：v03 / v04 / v05 -->
-        <Peer Address="192.168.50.143" />
-        <Peer Address="192.168.50.208" />
-        <Peer Address="192.168.50.110" />
+        <!-- v05 -->
+        <Peer Address="192.168.31.171" />
       </Peers>
     </Discovery>
   </Domain>
